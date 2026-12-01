@@ -1,0 +1,166 @@
+.wiki-page .site-header { box-shadow: 0 1px 0 var(--line); }
+.wiki-hero, .wiki-band, .wiki-results { padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+.wiki-hero h1 {
+  font-size: clamp(2.8rem, 8.4vw, 7.75rem);
+  font-weight: 780;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.wiki-hero h1 span { color: var(--accent); }
+.wiki-intro { max-width: 40rem; margin-top: 1.3rem; color: var(--muted); }
+
+.deal-case {
+  margin-top: clamp(1.65rem, 4.5vw, 3.5rem);
+  overflow: hidden;
+  border: 1px solid var(--terminal-line);
+  border-radius: 1rem;
+  background: var(--terminal);
+  color: var(--terminal-text);
+  box-shadow: 0 20px 48px #26336b20;
+}
+.deal-case h2 {
+  padding: 0.8rem clamp(1rem, 3vw, 1.65rem);
+  border-bottom: 1px solid var(--terminal-line);
+  font-size: var(--body);
+  font-weight: 680;
+}
+.deal-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+.deal-timeline {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.8rem, 3vw, 1.65rem);
+  border: 0;
+  border-right: 1px solid var(--terminal-line);
+  background:
+    radial-gradient(circle at 16% 50%, #344d9b80, transparent 70%),
+    radial-gradient(circle, #6476bb55 1px, transparent 1.25px) center / 17px 17px,
+    #151d3d;
+}
+.deal-timeline label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #515e93;
+  border-radius: 0.55rem;
+  background: #1a2349;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.deal-timeline label > span:first-of-type { display: flex; align-items: center; gap: 0.75rem; }
+.deal-timeline time { color: var(--terminal-muted); font-size: var(--small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.deal-timeline strong { font-weight: 630; }
+.deal-timeline input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.deal-timeline label:hover { border-color: #a9b7ff; }
+.deal-timeline label:has(:checked) { border-color: #a9b7ff; background: #293875; }
+.deal-timeline label:has(:focus-visible) { outline: 3px solid #a9b7ff; outline-offset: 2px; }
+.deal-amount { color: #d7e0ff; font-weight: 720; font-variant-numeric: tabular-nums; }
+.deal-evidence { display: grid; align-items: center; padding: clamp(1.1rem, 3vw, 2rem); }
+.evidence { display: none; }
+.deal-layout:has([value="original"]:checked) #deal-original,
+.deal-layout:has([value="amended"]:checked) #deal-amended,
+.deal-layout:has([value="closed"]:checked) #deal-closed { display: block; }
+.evidence h3 { font-size: var(--heading); font-weight: 740; letter-spacing: -0.045em; line-height: 1.2; }
+.evidence h3 span { color: #a5e6d1; font-variant-numeric: tabular-nums; }
+.evidence p { max-width: 34rem; margin-top: 0.75rem; color: var(--terminal-muted); }
+.evidence a {
+  display: inline-block;
+  margin-top: 0.95rem;
+  color: #d7e0ff;
+  font: var(--small)/1.6 var(--code-font);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.evidence a:focus-visible { outline-color: #a9b7ff; }
+
+#workflow, #benchmark { scroll-margin-top: 5rem; }
+.wiki-band { border-block: 1px solid var(--line); background: var(--paper); }
+.wiki-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.6rem;
+  margin: clamp(1.5rem, 4vw, 2.75rem) 0 0;
+  padding: 0;
+  counter-reset: wiki-stage;
+}
+.wiki-stages li { min-width: 0; list-style: none; border-top: 1px solid var(--line); padding-top: 0.95rem; }
+.wiki-stages h3, .wiki-store h3 { font-size: var(--body); font-weight: 750; }
+.wiki-stages h3::before {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  counter-increment: wiki-stage;
+  content: counter(wiki-stage);
+  font: 650 var(--small) var(--code-font);
+}
+.wiki-stages p, .wiki-store p { margin-top: 0.5rem; color: var(--muted); }
+.wiki-store {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 6vw, 5rem);
+  margin-top: clamp(2rem, 6vw, 4rem);
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+.wiki-store h3:not(:first-child) { margin-top: 1.3rem; }
+.wiki-file-tree { overflow: hidden; border-radius: 0.7rem; background: var(--terminal); color: var(--terminal-text); }
+.wiki-file-tree dl { margin: 0; padding: 0.85rem clamp(0.9rem, 3vw, 1.5rem); }
+.wiki-file-tree dl > div { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; gap: 0.75rem; padding-block: 0.32rem; }
+.wiki-file-tree dl > div + div { border-top: 1px solid var(--terminal-line); }
+.wiki-file-tree dt { color: #a5e6d1; font-size: var(--small); overflow-wrap: anywhere; }
+.wiki-file-tree dd { margin: 0; color: var(--terminal-muted); font-size: var(--small); }
+
+.wiki-benchmark {
+  width: 100%;
+  margin-top: clamp(1.5rem, 4vw, 2.4rem);
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.wiki-benchmark td, .wiki-benchmark th { padding: 0.85rem clamp(0.45rem, 2vw, 1.35rem); border-bottom: 1px solid var(--line); }
+.wiki-benchmark td { width: 31%; }
+.wiki-benchmark th { font-weight: 660; }
+.wiki-benchmark thead th { font-size: var(--small); color: var(--muted); }
+.wiki-benchmark tbody th span { display: block; font-size: var(--small); font-weight: 520; color: var(--muted); }
+.wiki-highlight { background: #e9ecff; }
+.wiki-bar { display: block; margin-top: 0.38rem; height: 0.3rem; border-radius: 1rem; background: #dce0ed; }
+.wiki-bar::after { display: block; width: var(--share); height: 100%; border-radius: inherit; background: #737db5; content: ""; }
+.wiki-highlight .wiki-bar::after { background: var(--accent); }
+.chart-note, .wiki-adoption { margin-top: 0.9rem; color: var(--muted); }
+.chart-note { font-size: var(--small); }
+.chart-note a { text-decoration: underline; text-underline-offset: 0.22em; color: var(--accent-deep); }
+.wiki-result-note { max-width: 40rem; margin-top: 1.45rem; }
+.wiki-try .section-heading p, .wiki-adoption { max-width: 44rem; }
+.wiki-try .primary-link { margin-top: 1.2rem; }
+.wiki-try { border-bottom: 0; }
+
+@media (max-width: 50rem) {
+  .deal-layout { grid-template-columns: minmax(0, 1fr); }
+  .deal-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid var(--terminal-line); }
+  .deal-timeline label, .deal-timeline label > span:first-of-type { display: grid; justify-content: center; justify-items: center; text-align: center; gap: 0.08rem; }
+  .deal-timeline label { padding-inline: 0.35rem; }
+  .deal-evidence { min-height: 12rem; }
+  .wiki-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 36rem) {
+  .wiki-store { grid-template-columns: minmax(0, 1fr); }
+  .wiki-file-tree dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 23rem) {
+  .deal-timeline { gap: 0.35rem; padding-inline: 0.5rem; }
+  .deal-timeline label { padding-inline: 0.18rem; }
+  .deal-timeline strong { font-size: var(--small); }
+}

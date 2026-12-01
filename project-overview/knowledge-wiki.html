@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="从一笔真实的并购交易，了解 Claude Managed Agents 如何用多个 Agent 建立可追溯的知识库。">
+  <title>Knowledge Wiki · Claude Quickstarts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="knowledge-wiki.css">
+</head>
+<body class="wiki-page">
+  <a class="skip-link" href="#workflow">跳到建库流程</a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="页面导航">
+      <a class="brand" href="index.html#examples"><span class="brand-mark" aria-hidden="true">&gt;_</span> Quickstarts</a>
+      <div class="nav-links">
+        <a href="#workflow">建库流程</a>
+        <a href="#benchmark">实测数据</a>
+        <a class="repo-link" href="https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container wiki-hero" aria-labelledby="title">
+      <h1 id="title">Knowledge <span>Wiki</span></h1>
+      <p class="wiki-intro">把一批文档整理成带出处和日期的知识库，再让 Agent 查阅和回答问题。这个示例用 Squarespace 私有化交易的 SEC 文件展示全过程。</p>
+
+      <section class="deal-case" aria-labelledby="deal-title">
+        <h2 id="deal-title">Squarespace 的收购价变过几次？</h2>
+        <div class="deal-layout">
+          <fieldset class="deal-timeline">
+            <legend class="sr-only">选择要查看的公告</legend>
+            <label>
+              <input type="radio" name="deal-date" value="original" aria-controls="deal-original">
+              <span><time datetime="2024-05-13">2024-05-13</time><strong>首次公告</strong></span>
+              <span class="deal-amount">$44.00</span>
+            </label>
+            <label>
+              <input type="radio" name="deal-date" value="amended" aria-controls="deal-amended">
+              <span><time datetime="2024-09-09">2024-09-09</time><strong>修订协议</strong></span>
+              <span class="deal-amount">$46.50</span>
+            </label>
+            <label>
+              <input type="radio" name="deal-date" value="closed" aria-controls="deal-closed" checked>
+              <span><time datetime="2024-10-17">2024-10-17</time><strong>完成交易</strong></span>
+              <span class="deal-amount">$46.50</span>
+            </label>
+          </fieldset>
+          <div class="deal-evidence" aria-live="polite">
+            <div class="evidence" id="deal-original">
+              <h3>最初约定 <span>$44.00</span></h3>
+              <p>五月的并购协议提出以每股 $44.00 现金收购。Wiki 保留这条历史记录，并标注它在九月被修订。</p>
+              <a href="https://www.sec.gov/Archives/edgar/data/1496963/000149696324000038/sqsp-20240513.htm">SEC Form 8-K · 2024-05-13</a>
+            </div>
+            <div class="evidence" id="deal-amended">
+              <h3>修订为 <span>$46.50</span></h3>
+              <p>九月的修订协议把每股现金对价提高了 $2.50，约 5.7%。Wiki 把两份文件连成一条可追溯的变更记录。</p>
+              <a href="https://www.sec.gov/Archives/edgar/data/1496963/000114036124040626/ny20030653x13_8k.htm">SEC Form 8-K · 2024-09-09</a>
+            </div>
+            <div class="evidence" id="deal-closed">
+              <h3>最终支付 <span>$46.50</span></h3>
+              <p>报价修订了一次。十月的交割公告确认了每股 $46.50 的现金对价，Agent 可以沿两份早期公告追溯它从 $44.00 上调的过程。</p>
+              <a href="https://www.sec.gov/Archives/edgar/data/1496963/000114036124043631/ny20030653x27_8k.htm">SEC Form 8-K · 2024-10-17</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="wiki-band" id="workflow" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="workflow-title">一次建库，多次问答</h2>
+          <p>主 Agent 在一个 Managed Agents 会话里生成并启动动态工作流，按顺序调度四种预定义 Agent。</p>
+        </div>
+        <ol class="wiki-stages">
+          <li><h3>并行抽取</h3><p>每批一个 Extractor，从原文提取实体、关系、指标和待确认的问题。</p></li>
+          <li><h3>补查缺口</h3><p>一个 Resolver 处理优先级最高的问题，找到证据就补上，其余保留待查状态。</p></li>
+          <li><h3>对照复核</h3><p>每批一个 Analyzer，把已入库的记录和原文逐条对照，补漏并标记冲突。</p></li>
+          <li><h3>整理索引</h3><p>一个 Organizer 合并重复条目，修复链接，完成索引和待核查清单。</p></li>
+        </ol>
+
+        <div class="wiki-store">
+          <div>
+            <h3>带版本的 Markdown</h3>
+            <p>建库时，Agent 写入 Memory Store，保留来源、资料日期和旧值失效时间。两份文件如果使用不同口径，两条记录各自保留。</p>
+            <h3>回答时只读</h3>
+            <p>每个问题开启一个新会话。分析 Agent 从索引找相关条目，引用 <code>[source | as-of]</code>。资料缺失时，指出还需查哪份文件。</p>
+          </div>
+          <div class="wiki-file-tree">
+            <div class="command-header"><span>Memory Store 文件结构</span></div>
+            <dl>
+              <div><dt><code>_index.md</code></dt><dd>条目索引</dd></div>
+              <div><dt><code>entities/</code></dt><dd>实体与别名</dd></div>
+              <div><dt><code>relations/</code></dt><dd>实体间关系</dd></div>
+              <div><dt><code>metrics/</code></dt><dd>指标、口径与历史值</dd></div>
+              <div><dt><code>open_questions/</code></dt><dd>待补证据的问题</dd></div>
+              <div><dt><code>escalations.md</code></dt><dd>冲突及待人工核查事项</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container wiki-results" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-heading">
+        <h2 id="benchmark-title">建库和每次问答要花多少？</h2>
+        <p>仓库用 21 道尽调题做了 27 次基准运行。下表是模型裁判评分和每个回答的标价成本，建库成本单独核算。</p>
+      </div>
+      <table class="wiki-benchmark">
+        <caption class="sr-only">不同模型和资料来源的平均分和单次回答成本（美元）</caption>
+        <thead><tr><th scope="col">模型与资料来源</th><th scope="col">得分 / 100</th><th scope="col">单次成本</th></tr></thead>
+        <tbody>
+          <tr class="wiki-highlight"><th scope="row">Haiku 5.5 <span>Wiki</span></th><td>91.9<span class="wiki-bar" aria-hidden="true" style="--share: 91.9%"></span></td><td>$0.0056<span class="wiki-bar" aria-hidden="true" style="--share: 5.6%"></span></td></tr>
+          <tr><th scope="row">Haiku 5.5 <span>原始文档</span></th><td>88.9<span class="wiki-bar" aria-hidden="true" style="--share: 88.9%"></span></td><td>$0.0066<span class="wiki-bar" aria-hidden="true" style="--share: 6.6%"></span></td></tr>
+          <tr><th scope="row">Sonnet 5.5 <span>Wiki</span></th><td>92.6<span class="wiki-bar" aria-hidden="true" style="--share: 92.6%"></span></td><td>$0.064<span class="wiki-bar" aria-hidden="true" style="--share: 64%"></span></td></tr>
+          <tr><th scope="row">Sonnet 5.5 <span>原始文档</span></th><td>92.8<span class="wiki-bar" aria-hidden="true" style="--share: 92.8%"></span></td><td>$0.086<span class="wiki-bar" aria-hidden="true" style="--share: 86%"></span></td></tr>
+        </tbody>
+      </table>
+      <p class="chart-note">得分条满刻度为 100 分，成本条满刻度为 $0.10。<a href="https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb">基准方法及运行记录</a></p>
+
+      <p class="wiki-result-note">在这组基准中，建库平均花费约 <strong>$19</strong>。与 Sonnet 每次查原始文档相比，Haiku 查 Wiki 约在 <strong>240 次问答</strong>后抵消建库成本。</p>
+    </section>
+
+    <section class="wiki-band wiki-try" aria-labelledby="try-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="try-title">查看一次完整运行</h2>
+          <p>默认 <code>core</code> 档包含 8 份 SEC 文件，约 2.8 MB 文本。Notebook 记录的那次建库约耗时 23 分钟、花费 $16。所有单元格都保留了真实输出，可以直接阅读。</p>
+        </div>
+        <a class="primary-link" href="https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/distill_documents_into_knowledge_wiki.ipynb">查看示例 Notebook</a>
+        <p class="wiki-adoption">这套流程适合反复查询更新较慢的资料，例如尽调文件或产品文档。换成自己的文档时，需要调整 schema 和 prompts。新增资料需要再次建库，关键缺失结论仍需回查原文。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Knowledge Wiki · Claude Quickstarts</p>
+      <div class="footer-links">
+        <a href="index.html#examples">返回示例目录</a>
+        <a href="https://platform.claude.com/docs/en/managed-agents/memory">Memory Store 文档</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
