@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Claude Quickstarts 中文导览。按用途查看 Claude API、工具调用和 Managed Agents 的开源示例。">
+  <title>Claude Quickstarts · 中文项目导览</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="overview.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#examples">跳到示例目录</a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="页面导航">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&gt;_</span> Quickstarts</a>
+      <div class="nav-links">
+        <a href="#examples">示例目录</a>
+        <a href="#setup">运行指南</a>
+        <a class="repo-link" href="https://github.com/fancive/claude-quickstarts">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" aria-labelledby="title">
+      <h1 id="title">Claude <span>Quickstarts</span></h1>
+      <p class="hero-description">Anthropic 的开源示例集。选一个项目，动手构建 Claude 应用或 Agent。</p>
+      <a class="primary-link" href="#examples">浏览示例</a>
+
+      <figure class="workbench">
+        <figcaption class="workbench-header">
+          <span><span class="terminal-mark" aria-hidden="true">&gt;_</span> 工具调用流程示意</span>
+          <a href="https://github.com/fancive/claude-quickstarts/blob/4a4224bdf0e9cfb3332167b69c90457403813625/agents/agent.py">agents/agent.py</a>
+        </figcaption>
+        <div class="workbench-body">
+          <div class="flow" role="tablist" aria-label="工具调用步骤">
+            <button type="button" class="flow-step" role="tab" id="step-request" aria-controls="panel-request" aria-selected="true">
+              <span class="step-number" aria-hidden="true">1</span>
+              <span>发送消息<small>messages.<wbr>create</small></span>
+            </button>
+            <button type="button" class="flow-step" role="tab" id="step-tool" aria-controls="panel-tool" aria-selected="false" tabindex="-1">
+              <span class="step-number" aria-hidden="true">2</span>
+              <span>执行工具<small>tool_use</small></span>
+            </button>
+            <button type="button" class="flow-step" role="tab" id="step-result" aria-controls="panel-result" aria-selected="false" tabindex="-1">
+              <span class="step-number" aria-hidden="true">3</span>
+              <span>回传结果<small>tool_result</small></span>
+            </button>
+          </div>
+          <div class="flow-inspector">
+            <section id="panel-request" class="flow-panel" role="tabpanel" aria-labelledby="step-request" tabindex="0">
+              <p>应用把任务、对话历史和可用工具一起交给 Claude。</p>
+              <pre><code><span class="syntax-value">client.messages.create</span>(
+    model=model,
+    max_tokens=max_tokens,
+    messages=history,
+    tools=tool_definitions,
+)</code></pre>
+            </section>
+            <section id="panel-tool" class="flow-panel" role="tabpanel" aria-labelledby="step-tool" tabindex="0" hidden>
+              <p>Claude 返回工具请求时，应用按名称查找并执行对应工具。</p>
+              <pre><code>tool_calls = [
+    block <span class="syntax-key">for</span> block <span class="syntax-key">in</span> response.content
+    <span class="syntax-key">if</span> block.type == <span class="syntax-value">"tool_use"</span>
+]
+tool_results = <span class="syntax-key">await</span> execute_tools(tool_calls, tool_dict)</code></pre>
+            </section>
+            <section id="panel-result" class="flow-panel" role="tabpanel" aria-labelledby="step-result" tabindex="0" hidden>
+              <p>应用带着工具结果再次请求 Claude，模型可以继续调用工具，也可以直接回答。</p>
+              <pre><code>{
+    <span class="syntax-key">"type"</span>: <span class="syntax-value">"tool_result"</span>,
+    <span class="syntax-key">"tool_use_id"</span>: tool_call.id,
+    <span class="syntax-key">"content"</span>: result,
+}</code></pre>
+            </section>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="catalog-section" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="examples-title">从你的需求选示例</h2>
+          <p>每个示例有独立的 README，列出所需环境和运行步骤。</p>
+        </div>
+        <fieldset class="filters" hidden>
+          <legend class="sr-only">筛选示例类别</legend>
+          <label><input type="radio" name="category" value="all" checked>全部</label>
+          <label><input type="radio" name="category" value="apps">应用开发</label>
+          <label><input type="radio" name="category" value="tools">界面操作</label>
+          <label><input type="radio" name="category" value="managed">Managed Agents</label>
+          <label><input type="radio" name="category" value="fundamentals">Agent 原理</label>
+        </fieldset>
+
+        <section class="example-group" data-category="apps" aria-labelledby="apps-title">
+          <h3 id="apps-title">应用开发</h3>
+          <ul class="example-list">
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/customer-support-agent"><strong>Customer Support Agent</strong><p>用 Claude 做客服聊天，从 Amazon Bedrock Knowledge Bases 检索资料并展示来源。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/financial-data-analyst"><strong>Financial Data Analyst</strong><p>在对话中分析金融数据，并用交互式图表呈现分析结果。</p></a></li>
+          </ul>
+        </section>
+
+        <section class="example-group" data-category="tools" aria-labelledby="tools-title">
+          <h3 id="tools-title">界面操作</h3>
+          <ul class="example-list">
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/browser-use-demo"><strong>Browser Use Demo</strong><p>用 Playwright 检查和操作网页元素、提取页面内容及填写表单。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/computer-use-demo"><strong>Computer Use Demo</strong><p>在容器里体验 Claude 如何读取截图并通过键盘和鼠标操作桌面。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/browser-toolset"><strong>Browser Toolset</strong><p>用 Python 或 TypeScript，通过 CDP 驱动一个 Chromium 标签页。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/computer-toolset"><strong>Computer Toolset</strong><p>用 Python 或 TypeScript，通过 VNC 接入单个桌面的最小示例。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/computer-use-best-practices"><strong>Computer Use Best Practices</strong><p>原生 macOS 参考实现，展示截图控制、提示缓存、上下文压缩和操作轨迹记录。</p></a></li>
+          </ul>
+        </section>
+
+        <section class="example-group" data-category="managed" aria-labelledby="managed-title">
+          <h3 id="managed-title">Managed Agents</h3>
+          <p class="group-description">由 Anthropic 运行 Agent。你的应用通过持久会话发消息、读取事件，并把结果呈现给用户。</p>
+          <ul class="example-list">
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/chat-sdk"><strong>Chat SDK</strong><p>为每个聊天保留一个研究 Agent 会话，流式展示回答和工具调用。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/assistant-ui"><strong>assistant-ui</strong><p>上传表格后对话分析。历史会话从事件流重建，运行 Bash 前由用户确认。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/copilot-kit-ag-ui"><strong>CopilotKit / AG-UI</strong><p>用 AG-UI 把个人财务 Agent 的回复和可交互图表接进对话界面。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/roadtrip-planner"><strong>Road Trip Planner</strong><p>在 Next.js 中流式展示路线规划，并交给另一个 Agent 审阅草稿。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/daily-brief"><strong>Daily Brief</strong><p>每个工作日汇总 Slack 频道与 GitHub PR，通过 Slack 发送简报。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/knowledge-wiki"><strong>Knowledge Wiki</strong><p>把公开 SEC 文件整理为带版本的知识库，回答问题时标注来源与资料日期。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/slack"><strong>Slack</strong><p>收到 Slack 中的提及后建立会话，并把 Agent 回复发回原线程。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/linear"><strong>Linear</strong><p>在 Linear 工单中提及或指派 Agent，处理后将回复写成评论。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/sentry"><strong>Sentry</strong><p>定时归类 Sentry 问题，结合已有的 Seer 分析生成用户影响报告。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/sentry-autofix"><strong>Sentry Autofix</strong><p>针对 Sentry 上报的应用错误产出修复 PR，由人审阅。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/mcp-server-typescript"><strong>MCP Server</strong><p>用 TypeScript 把 Managed Agents 的会话 API 封装成 MCP 工具。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/managed-agents/self-hosted-sandboxes"><strong>Self-hosted Sandboxes</strong><p>在自管的 Docker 或其他沙盒平台上执行 Managed Agents 的会话任务。</p></a></li>
+          </ul>
+        </section>
+
+        <section class="example-group" data-category="fundamentals" aria-labelledby="fundamentals-title">
+          <h3 id="fundamentals-title">Agent 原理</h3>
+          <ul class="example-list">
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/agents"><strong>Agents</strong><p>Python 教学实现。看清 Claude API、对话历史、本地工具和 MCP 如何连成循环。</p></a></li>
+            <li><a href="https://github.com/fancive/claude-quickstarts/tree/main/autonomous-coding"><strong>Autonomous Coding Agent</strong><p>通过 Claude Agent SDK 拆分初始化与持续开发，用 Git 和功能清单跨会话保存进度。</p></a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="container setup-section" id="setup" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <h2 id="setup-title">运行第一个示例</h2>
+        <p>以客服示例为例。准备 Node.js 20+、Claude API Key 和 Amazon Bedrock 知识库访问权限。</p>
+      </div>
+      <div class="setup-grid">
+        <div>
+          <ol class="setup-steps">
+            <li>克隆仓库，进入 <code>customer-support-agent</code> 并安装依赖。</li>
+            <li>按示例 README 在该目录的 <code>.env.local</code> 中配置 Claude 和 AWS 凭据，再配置知识库 ID。</li>
+            <li>执行 <code>npm run dev</code>，在浏览器中打开 <code>http://localhost:3000</code>。</li>
+          </ol>
+          <a class="text-link" href="https://github.com/fancive/claude-quickstarts/tree/main/customer-support-agent#getting-started">阅读客服示例 README</a>
+        </div>
+        <div class="setup-command">
+          <div class="command-header">
+            <span>安装客服示例</span>
+            <button type="button" class="copy-button" hidden>复制命令</button>
+          </div>
+          <pre><code id="clone-command">git clone https://github.com/fancive/claude-quickstarts.git
+cd claude-quickstarts/customer-support-agent
+npm install</code></pre>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </div>
+      </div>
+      <figure class="app-preview">
+        <img src="../customer-support-agent/tutorial/preview.png" width="3272" height="2212" loading="lazy" alt="客服示例的聊天界面，旁边显示检索到的知识库来源与调试信息">
+        <figcaption>仓库中的客服示例截图</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Claude Quickstarts 中文导览</p>
+      <div class="footer-links">
+        <a href="https://github.com/anthropics/claude-quickstarts">Anthropic 原仓库</a>
+        <a href="https://github.com/fancive/claude-quickstarts/blob/main/LICENSE">MIT License</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
